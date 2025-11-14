@@ -28,12 +28,12 @@ final class SalesAnalyticsChartWidget extends ChartWidget
 
     public function getHeading(): string
     {
-        return 'Sales Pipeline Trends';
+        return __('crm.dashboard.widgets.sales_analytics.heading');
     }
 
     public function getDescription(): string
     {
-        return 'Track your sales pipeline value and opportunities count over the last 6 months.';
+        return __('crm.dashboard.widgets.sales_analytics.description');
     }
 
     public function getMaxHeight(): string
@@ -48,7 +48,7 @@ final class SalesAnalyticsChartWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Pipeline Value ($)',
+                    'label' => __('crm.dashboard.widgets.sales_analytics.pipeline_value'),
                     'data' => $salesData['monthly_values'],
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'borderColor' => '#10B981',
@@ -62,7 +62,7 @@ final class SalesAnalyticsChartWidget extends ChartWidget
                     'pointHoverRadius' => 8,
                 ],
                 [
-                    'label' => 'Opportunities Count',
+                    'label' => __('crm.dashboard.widgets.sales_analytics.opportunities_count'),
                     'data' => $salesData['monthly_counts'],
                     'backgroundColor' => 'rgba(59, 130, 246, 0.1)',
                     'borderColor' => '#3B82F6',

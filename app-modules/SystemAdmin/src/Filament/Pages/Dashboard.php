@@ -11,17 +11,26 @@ final class Dashboard extends BaseDashboard
 {
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-home';
 
-    protected ?string $heading = 'Dashboard';
+    public function getHeading(): string
+    {
+        return __('crm.dashboard.title');
+    }
 
-    protected ?string $subheading = 'Welcome to Relaticle Admin | See your stats and manage your content.';
+    public function getSubheading(): ?string
+    {
+        return __('crm.dashboard.subheading');
+    }
 
-    protected static ?string $navigationLabel = 'Dashboard';
+    public static function getNavigationLabel(): string
+    {
+        return __('crm.dashboard.title');
+    }
 
     public function getHeaderActions(): array
     {
         return [
             Action::make('view-site')
-                ->label('View Website')
+                ->label(__('crm.dashboard.view_website'))
                 ->url(config('app.url'))
                 ->icon('heroicon-o-globe-alt')
                 ->color('gray')

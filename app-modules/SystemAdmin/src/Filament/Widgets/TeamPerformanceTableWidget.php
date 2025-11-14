@@ -18,9 +18,12 @@ final class TeamPerformanceTableWidget extends BaseWidget
 {
     use HasCustomFieldQueries;
 
-    protected static ?string $heading = 'Team Performance Analytics';
-
     protected static ?int $sort = 4;
+
+    public function getHeading(): string
+    {
+        return __('crm.dashboard.widgets.team_performance.heading');
+    }
 
     /**
      * @return array<string, mixed>
@@ -42,14 +45,14 @@ final class TeamPerformanceTableWidget extends BaseWidget
             ->query($this->getTableQuery())
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Team Member')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.team_member'))
                     ->searchable()
                     ->sortable()
                     ->weight('semibold')
                     ->icon('heroicon-o-user'),
 
                 Tables\Columns\TextColumn::make('tasks_created')
-                    ->label('Tasks')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.tasks'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter()
@@ -57,25 +60,25 @@ final class TeamPerformanceTableWidget extends BaseWidget
                     ->color('gray'),
 
                 Tables\Columns\TextColumn::make('tasks_completed')
-                    ->label('Completed')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.completed'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter()
                     ->badge()
                     ->color('gray')
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->description('Feature temporarily disabled'),
+                    ->description(__('crm.dashboard.widgets.team_performance.feature_disabled')),
 
                 Tables\Columns\TextColumn::make('completion_rate')
-                    ->label('Success Rate')
-                    ->formatStateUsing(fn (mixed $state): string => 'N/A')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.success_rate'))
+                    ->formatStateUsing(fn (mixed $state): string => __('crm.dashboard.widgets.team_performance.not_available'))
                     ->badge()
                     ->color('gray')
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->description('Feature temporarily disabled'),
+                    ->description(__('crm.dashboard.widgets.team_performance.feature_disabled')),
 
                 Tables\Columns\TextColumn::make('opportunities_created')
-                    ->label('Opportunities')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.opportunities'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter()
@@ -83,7 +86,7 @@ final class TeamPerformanceTableWidget extends BaseWidget
                     ->color('info'),
 
                 Tables\Columns\TextColumn::make('companies_created')
-                    ->label('Companies')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.companies'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter()
@@ -91,7 +94,7 @@ final class TeamPerformanceTableWidget extends BaseWidget
                     ->color('warning'),
 
                 Tables\Columns\TextColumn::make('last_activity')
-                    ->label('Last Activity')
+                    ->label(__('crm.dashboard.widgets.team_performance.columns.last_activity'))
                     ->dateTime('M j, Y g:i A')
                     ->since()
                     ->sortable()
@@ -101,8 +104,8 @@ final class TeamPerformanceTableWidget extends BaseWidget
             ->paginated([10, 25, 50])
             ->defaultPaginationPageOption(10)
             ->striped()
-            ->emptyStateHeading('No Team Activity')
-            ->emptyStateDescription('User performance data will appear here once team members start creating tasks, opportunities, and companies')
+            ->emptyStateHeading(__('crm.dashboard.widgets.team_performance.empty_state.heading'))
+            ->emptyStateDescription(__('crm.dashboard.widgets.team_performance.empty_state.description'))
             ->emptyStateIcon('heroicon-o-users');
     }
 

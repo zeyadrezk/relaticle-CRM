@@ -279,11 +279,76 @@ return [
     ],
 
     'dashboard' => [
+        'title' => 'Dashboard',
         'welcome' => 'Welcome back, :name!',
+        'subheading' => 'Welcome to Relaticle Admin | See your stats and manage your content.',
         'overview' => 'Overview',
         'recent_activities' => 'Recent Activities',
         'upcoming_tasks' => 'Upcoming Tasks',
         'statistics' => 'Statistics',
         'quick_actions' => 'Quick Actions',
+        'view_website' => 'View Website',
+
+        'widgets' => [
+            'business_overview' => [
+                'pipeline_value' => 'Pipeline Value',
+                'active_opportunities' => 'Active Opportunities',
+                'task_completion' => 'Task Completion',
+                'total_companies' => 'Total Companies',
+
+                'descriptions' => [
+                    'pipeline' => [
+                        'high' => 'Revenue potential across all opportunities',
+                        'medium' => 'Strong pipeline building momentum',
+                        'low' => 'Early stage opportunities in pipeline',
+                        'none' => 'No revenue opportunities tracked yet',
+                    ],
+                    'growth' => [
+                        'exceptional' => 'Exceptional :type growth this month',
+                        'strong' => 'Strong :type growth this month',
+                        'positive' => 'Positive :type growth this month',
+                        'declining' => 'Declining :type this month',
+                    ],
+                    'completion' => [
+                        'exceptional' => 'Exceptional team productivity',
+                        'strong' => 'Strong team performance',
+                        'average' => 'Average team productivity',
+                        'below' => 'Below average performance',
+                        'none' => 'No completed tasks tracked',
+                    ],
+                ],
+
+                'types' => [
+                    'opportunities' => 'opportunities',
+                    'companies' => 'companies',
+                ],
+            ],
+
+            'sales_analytics' => [
+                'heading' => 'Sales Pipeline Trends',
+                'description' => 'Track your sales pipeline value and opportunities count over the last 6 months.',
+                'pipeline_value' => 'Pipeline Value ($)',
+                'opportunities_count' => 'Opportunities Count',
+            ],
+
+            'team_performance' => [
+                'heading' => 'Team Performance Analytics',
+                'columns' => [
+                    'team_member' => 'Team Member',
+                    'tasks' => 'Tasks',
+                    'completed' => 'Completed',
+                    'success_rate' => 'Success Rate',
+                    'opportunities' => 'Opportunities',
+                    'companies' => 'Companies',
+                    'last_activity' => 'Last Activity',
+                ],
+                'empty_state' => [
+                    'heading' => 'No Team Activity',
+                    'description' => 'User performance data will appear here once team members start creating tasks, opportunities, and companies',
+                ],
+                'feature_disabled' => 'Feature temporarily disabled',
+                'not_available' => 'N/A',
+            ],
+        ],
     ],
 ];

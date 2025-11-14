@@ -27,7 +27,7 @@ final class BusinessOverviewWidget extends BaseWidget
         $businessData = $this->getBusinessData();
 
         return [
-            Stat::make('Pipeline Value', $this->formatCurrency($businessData['pipeline_value']))
+            Stat::make(__('crm.dashboard.widgets.business_overview.pipeline_value'), $this->formatCurrency($businessData['pipeline_value']))
                 ->description($this->getPipelineDescription($businessData['pipeline_value']))
                 ->descriptionIcon('heroicon-o-banknotes')
                 ->color('success')
@@ -36,15 +36,15 @@ final class BusinessOverviewWidget extends BaseWidget
                     'class' => 'relative overflow-hidden',
                 ]),
 
-            Stat::make('Active Opportunities', number_format($businessData['total_opportunities']))
-                ->description($this->getGrowthDescription($businessData['opportunities_growth'], 'opportunities'))
+            Stat::make(__('crm.dashboard.widgets.business_overview.active_opportunities'), number_format($businessData['total_opportunities']))
+                ->description($this->getGrowthDescription($businessData['opportunities_growth'], __('crm.dashboard.widgets.business_overview.types.opportunities')))
                 ->descriptionIcon($businessData['opportunities_growth'] >= 0 ? 'heroicon-o-arrow-trending-up' : 'heroicon-o-arrow-trending-down')
                 ->color($this->getGrowthColor($businessData['opportunities_growth']))
                 ->extraAttributes([
                     'class' => 'relative overflow-hidden',
                 ]),
 
-            Stat::make('Task Completion', $businessData['completion_rate'].'%')
+            Stat::make(__('crm.dashboard.widgets.business_overview.task_completion'), $businessData['completion_rate'].'%')
                 ->description($this->getCompletionDescription($businessData['completion_rate']))
                 ->descriptionIcon($this->getCompletionIcon($businessData['completion_rate']))
                 ->color($this->getCompletionColor($businessData['completion_rate']))
@@ -52,8 +52,8 @@ final class BusinessOverviewWidget extends BaseWidget
                     'class' => 'relative overflow-hidden',
                 ]),
 
-            Stat::make('Total Companies', number_format($businessData['total_companies']))
-                ->description($this->getGrowthDescription($businessData['companies_growth'], 'companies'))
+            Stat::make(__('crm.dashboard.widgets.business_overview.total_companies'), number_format($businessData['total_companies']))
+                ->description($this->getGrowthDescription($businessData['companies_growth'], __('crm.dashboard.widgets.business_overview.types.companies')))
                 ->descriptionIcon($businessData['companies_growth'] >= 0 ? 'heroicon-o-building-office-2' : 'heroicon-o-building-office')
                 ->color($this->getGrowthColor($businessData['companies_growth']))
                 ->extraAttributes([
@@ -178,31 +178,31 @@ final class BusinessOverviewWidget extends BaseWidget
     private function getPipelineDescription(float $amount): string
     {
         return match (true) {
-            $amount >= 1000000 => 'Revenue potential across all opportunities',
-            $amount >= 100000 => 'Strong pipeline building momentum',
-            $amount > 0 => 'Early stage opportunities in pipeline',
-            default => 'No revenue opportunities tracked yet'
+            $amount >= 1000000 => __('crm.dashboard.widgets.business_overview.descriptions.pipeline.high'),
+            $amount >= 100000 => __('crm.dashboard.widgets.business_overview.descriptions.pipeline.medium'),
+            $amount > 0 => __('crm.dashboard.widgets.business_overview.descriptions.pipeline.low'),
+            default => __('crm.dashboard.widgets.business_overview.descriptions.pipeline.none')
         };
     }
 
     private function getGrowthDescription(float $growth, string $type): string
     {
         return match (true) {
-            $growth > 50 => "Exceptional {$type} growth this month",
-            $growth > 20 => "Strong {$type} growth this month",
-            $growth > 0 => "Positive {$type} growth this month",
-            default => "Declining {$type} this month"
+            $growth > 50 => __('crm.dashboard.widgets.business_overview.descriptions.growth.exceptional', ['type' => $type]),
+            $growth > 20 => __('crm.dashboard.widgets.business_overview.descriptions.growth.strong', ['type' => $type]),
+            $growth > 0 => __('crm.dashboard.widgets.business_overview.descriptions.growth.positive', ['type' => $type]),
+            default => __('crm.dashboard.widgets.business_overview.descriptions.growth.declining', ['type' => $type])
         };
     }
 
     private function getCompletionDescription(float $rate): string
     {
         return match (true) {
-            $rate >= 90 => 'Exceptional team productivity',
-            $rate >= 70 => 'Strong team performance',
-            $rate >= 50 => 'Average team productivity',
-            $rate > 0 => 'Below average performance',
-            default => 'No completed tasks tracked'
+            $rate >= 90 => __('crm.dashboard.widgets.business_overview.descriptions.completion.exceptional'),
+            $rate >= 70 => __('crm.dashboard.widgets.business_overview.descriptions.completion.strong'),
+            $rate >= 50 => __('crm.dashboard.widgets.business_overview.descriptions.completion.average'),
+            $rate > 0 => __('crm.dashboard.widgets.business_overview.descriptions.completion.below'),
+            default => __('crm.dashboard.widgets.business_overview.descriptions.completion.none')
         };
     }
 

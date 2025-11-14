@@ -279,11 +279,76 @@ return [
     ],
 
     'dashboard' => [
+        'title' => 'لوحة التحكم',
         'welcome' => 'مرحباً بعودتك، :name!',
+        'subheading' => 'مرحباً بك في إدارة Relaticle | شاهد إحصائياتك وأدر محتواك.',
         'overview' => 'نظرة عامة',
         'recent_activities' => 'الأنشطة الأخيرة',
         'upcoming_tasks' => 'المهام القادمة',
         'statistics' => 'الإحصائيات',
         'quick_actions' => 'إجراءات سريعة',
+        'view_website' => 'عرض الموقع',
+
+        'widgets' => [
+            'business_overview' => [
+                'pipeline_value' => 'قيمة خط الأنابيب',
+                'active_opportunities' => 'الفرص النشطة',
+                'task_completion' => 'إتمام المهام',
+                'total_companies' => 'إجمالي الشركات',
+
+                'descriptions' => [
+                    'pipeline' => [
+                        'high' => 'إمكانات الإيرادات عبر جميع الفرص',
+                        'medium' => 'زخم قوي في بناء خط الأنابيب',
+                        'low' => 'فرص في المرحلة المبكرة في خط الأنابيب',
+                        'none' => 'لم يتم تتبع أي فرص إيرادات بعد',
+                    ],
+                    'growth' => [
+                        'exceptional' => 'نمو استثنائي في :type هذا الشهر',
+                        'strong' => 'نمو قوي في :type هذا الشهر',
+                        'positive' => 'نمو إيجابي في :type هذا الشهر',
+                        'declining' => 'انخفاض في :type هذا الشهر',
+                    ],
+                    'completion' => [
+                        'exceptional' => 'إنتاجية استثنائية للفريق',
+                        'strong' => 'أداء قوي للفريق',
+                        'average' => 'إنتاجية متوسطة للفريق',
+                        'below' => 'أداء أقل من المتوسط',
+                        'none' => 'لم يتم تتبع أي مهام مكتملة',
+                    ],
+                ],
+
+                'types' => [
+                    'opportunities' => 'الفرص',
+                    'companies' => 'الشركات',
+                ],
+            ],
+
+            'sales_analytics' => [
+                'heading' => 'اتجاهات خط مبيعات الأنابيب',
+                'description' => 'تتبع قيمة خط مبيعاتك وعدد الفرص خلال الأشهر الستة الماضية.',
+                'pipeline_value' => 'قيمة خط الأنابيب ($)',
+                'opportunities_count' => 'عدد الفرص',
+            ],
+
+            'team_performance' => [
+                'heading' => 'تحليلات أداء الفريق',
+                'columns' => [
+                    'team_member' => 'عضو الفريق',
+                    'tasks' => 'المهام',
+                    'completed' => 'مكتملة',
+                    'success_rate' => 'معدل النجاح',
+                    'opportunities' => 'الفرص',
+                    'companies' => 'الشركات',
+                    'last_activity' => 'آخر نشاط',
+                ],
+                'empty_state' => [
+                    'heading' => 'لا يوجد نشاط للفريق',
+                    'description' => 'ستظهر بيانات أداء المستخدم هنا بمجرد أن يبدأ أعضاء الفريق في إنشاء المهام والفرص والشركات',
+                ],
+                'feature_disabled' => 'الميزة معطلة مؤقتاً',
+                'not_available' => 'غير متاح',
+            ],
+        ],
     ],
 ];
